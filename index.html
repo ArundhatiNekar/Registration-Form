@@ -1,0 +1,261 @@
+<?php /* index.php */ ?>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Online Application – CRUD</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    /* Clean vertical layout */
+    .form-section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 25px 0 10px;
+      color: #374151;
+      border-left: 4px solid #4f46e5;
+      padding-left: 10px;
+    }
+
+    .single-field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 18px;
+    }
+
+    .single-field label {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1f2937;
+    }
+
+    .single-field input,
+    .single-field select,
+    .single-field textarea {
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      transition: 0.25s ease;
+    }
+
+    .single-field input:focus,
+    .single-field select:focus,
+    .single-field textarea:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 4px rgba(99,102,241,0.25);
+    }
+
+    .single-field small {
+      color: #666;
+      font-size: 12px;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #4f46e5;
+      color: white;
+      font-weight: 600;
+      font-size: 15px;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    button.secondary {
+      background: #6b7280;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="container">
+    <h1>Online Application / Registration</h1>
+
+    <form id="regForm" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="id" id="id">
+
+      <!-- ✅ Personal Info -->
+      <div class="form-section-title">Personal Information</div>
+
+      <div class="single-field">
+        <label>Full Name *</label>
+        <input type="text" name="fullname" id="fullname" required placeholder="Enter full name">
+      </div>
+
+      <div class="single-field">
+        <label>Email *</label>
+        <input type="email" name="email" id="email" required placeholder="Enter email">
+      </div>
+
+      <div class="single-field">
+        <label>Phone *</label>
+        <input type="tel" name="phone" id="phone" pattern="[0-9]{10}" required placeholder="10-digit number">
+      </div>
+
+      <div class="single-field">
+        <label>Password *</label>
+        <input type="password" name="password" id="password" minlength="6" placeholder="Enter password">
+        <small>Leave blank while updating</small>
+      </div>
+
+      <div class="single-field">
+        <label>Age</label>
+        <input type="number" name="age" id="age" placeholder="Enter age">
+      </div>
+
+      <div class="single-field">
+        <label>Date of Birth</label>
+        <input type="date" name="dob" id="dob">
+      </div>
+
+      <div class="single-field">
+        <label>Gender</label>
+        <select name="gender" id="gender">
+          <option value="">-- Select --</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <!-- ✅ Uploads -->
+      <div class="form-section-title">Uploads</div>
+
+      <div class="single-field">
+        <label>Profile Photo</label>
+        <input type="file" name="photo" id="photo" accept=".jpg,.jpeg,.png">
+      </div>
+
+      <div class="single-field">
+        <label>Resume</label>
+        <input type="file" name="resume" id="resume" accept=".pdf,.doc,.docx">
+      </div>
+
+      <!-- ✅ Address -->
+      <div class="form-section-title">Address Information</div>
+
+      <div class="single-field">
+        <label>Address</label>
+        <textarea name="address" id="address" placeholder="Enter address"></textarea>
+      </div>
+
+      <div class="single-field">
+        <label>State</label>
+        <input type="text" name="state" id="state">
+      </div>
+
+      <div class="single-field">
+        <label>Country</label>
+        <input type="text" name="country" id="country" placeholder="Enter country">
+      </div>
+
+      <div class="single-field">
+        <label>Pincode</label>
+        <input type="number" name="pincode" id="pincode" placeholder="Enter pincode">
+      </div>
+
+      <!-- ✅ Professional -->
+      <div class="form-section-title">Professional Details</div>
+
+      <div class="single-field">
+        <label>Graduation Score</label>
+        <input type="range" name="score" id="score" min="0" max="100" step="1" oninput="scoreOut.value=this.value">
+        <output id="scoreOut">50</output>
+      </div>
+
+      <div class="single-field">
+        <label>Skills</label>
+        <input type="text" name="skills" id="skills" placeholder="HTML, CSS, JS">
+      </div>
+
+      <div class="single-field">
+        <label>Website</label>
+        <input type="url" name="website" id="website" placeholder="https://example.com">
+      </div>
+
+      <div class="single-field">
+        <label>LinkedIn</label>
+        <input type="url" name="linkedin" id="linkedin" placeholder="LinkedIn profile link">
+      </div>
+
+      <div class="single-field">
+        <label>Experience (years)</label>
+        <input type="number" name="experience" id="experience" min="0" max="50">
+      </div>
+
+      <div class="single-field">
+        <label>Marital Status</label>
+        <select name="marital" id="marital">
+          <option value="">-- Select --</option>
+          <option>Single</option>
+          <option>Married</option>
+          <option>Prefer not to say</option>
+        </select>
+      </div>
+
+      <!-- ✅ Preferences -->
+      <div class="form-section-title">Preferences</div>
+
+      <div class="single-field">
+        <label>Color Preference</label>
+        <input type="color" name="color" id="color">
+      </div>
+
+      <div class="single-field">
+        <label>Time Slot</label>
+        <input type="time" name="slot" id="slot">
+      </div>
+
+      <div class="single-field">
+        <label>Favourite Month</label>
+        <input type="month" name="favmonth" id="favmonth">
+      </div>
+
+      <div class="single-field">
+        <label>Appointment</label>
+        <input type="datetime-local" name="appointment" id="appointment">
+      </div>
+
+      <div class="single-field">
+        <label>
+          <input type="checkbox" name="agreement" id="agreement" value="1">
+          I agree to the Terms & Conditions
+        </label>
+      </div>
+
+      <!-- ✅ Buttons -->
+      <div class="actions">
+        <button type="submit" id="saveBtn">Save</button>
+        <button type="button" id="resetBtn" class="secondary">Reset</button>
+      </div>
+
+      <p id="msg"></p>
+    </form>
+
+    <h2 style="margin-top:30px;">All Applications</h2>
+    <div id="tableWrap"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
